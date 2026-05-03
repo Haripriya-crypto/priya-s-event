@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRIYA'S EVENT | Management & Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        // --- BLACK & GOLD COLOR SCHEME ---
+                        'primary-dark': '#111827',      /* Black/Very Dark Grey */
+                        'accent-gold': '#FFD700',       /* Gold Accent (for text/icons) */
+                        'highlight-red': '#FF4500',     /* Vibrant Red/Orange (for buttons/focus) */
+                        'bg-light': '#F8F9FA',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Styles for aesthetic polish */
+        html { scroll-behavior: smooth; }
+        .nav-link:hover { transform: translateY(-2px); }
+        /* Adjusted shadow to use black primary color */
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(17, 24, 39, 0.2), 0 5px 10px -5px rgba(17, 24, 39, 0.1); }
+        
+        /* Custom styling for input focus */
+        /* Updated for dark inputs */
+        .input-focus:focus {
+            border-color: #FFD700; /* Gold border on focus */
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3); /* Soft gold glow */
+        }
+
+        /* ------------------------------------------------ */
+        /* --- NEW ANIMATION STYLES FOR HERO SECTION (#home) --- */
+        /* ------------------------------------------------ */
+        .animated-gradient-bg {
+            /* Fallback color for browsers that don't support animation */
+            background: #111827; 
+            /* Define the initial large gradient */
+            background: linear-gradient(-45deg, #111827, #333333, #FFD700, #111827);
+            background-size: 400% 400%;
+            /* Apply the animation */
+            animation: gradient-shift 20s ease infinite;
+        }
+
+        /* Define the keyframes for the animation */
+        @keyframes gradient-shift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans bg-bg-light text-gray-800">
+
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4 md:justify-start md:space-x-10">
+                <div class="flex justify-start lg:w-0 lg:flex-1">
+                    <a href="#home" class="flex items-center space-x-2">
+                        <svg class="h-8 w-8 text-accent-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <span class="text-xl font-bold text-primary-dark">Priya's <span class="text-accent-gold">Event</span></span>
+                    </a>
+                </div>
+
+                <nav class="hidden md:flex space-x-10">
+                    <a href="#home" class="text-base font-medium text-gray-500 hover:text-primary-dark nav-link transition duration-150 ease-in-out">Home</a>
+                    <a href="#events" class="text-base font-medium text-gray-500 hover:text-primary-dark nav-link transition duration-150 ease-in-out">Upcoming Events</a>
+                    <a href="#past-events" class="text-base font-medium text-gray-500 hover:text-primary-dark nav-link transition duration-150 ease-in-out">Past Events</a>
+                    <a href="#about" class="text-base font-medium text-gray-500 hover:text-primary-dark nav-link transition duration-150 ease-in-out">About Us</a>
+                </nav>
+
+                <div class="hidden md:flex items-center justify-end md:flex-1 lg:w-0">
+                    <a href="#contact" class="ml-8 whitespace-nowrap inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-lg shadow-md text-base font-medium text-white bg-highlight-red hover:bg-red-600 transition duration-300 ease-in-out">
+                        Book Now
+                    </a>
+                </div>
+
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="bg-white rounded-md p-2 inline-flex items-center justify-center text-primary-dark hover:text-accent-gold focus:outline-none focus:ring-2 focus:ring-inset focus:ring-accent-gold">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute w-full bg-white shadow-xl">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary-dark hover:bg-gray-50">Home</a>
+                <a href="#events" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary-dark hover:bg-gray-50">Upcoming Events</a>
+                <a href="#past-events" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary-dark hover:bg-gray-50">Past Events</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary-dark hover:bg-gray-50">About Us</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-white bg-highlight-red hover:bg-red-600 text-center">Book Now</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="animated-gradient-bg pt-16 pb-24 text-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl sm:text-6xl font-extrabold tracking-tight">
+                    Crafting <span class="text-accent-gold">Experiences.</span> Building <span class="text-highlight-red">Connections.</span>
+                </h2>
+                <p class="mt-6 max-w-3xl mx-auto text-xl text-gray-300">
+                    From global conferences to intimate workshops, we manage every detail to deliver events that inspire, educate, and resonate long after they conclude.
+                </p>
+                <div class="mt-10 flex justify-center space-x-4">
+                    <a href="#events" class="px-8 py-3 border border-transparent text-base font-medium rounded-lg shadow-xl text-white bg-highlight-red hover:bg-red-600 md:py-4 md:text-lg md:px-10 transition duration-300 ease-in-out transform hover:scale-105">
+                        View Upcoming Events
+                    </a>
+                    <a href="#contact" class="px-8 py-3 border-2 border-accent-gold text-base font-medium rounded-lg text-accent-gold bg-transparent hover:bg-accent-gold hover:text-primary-dark md:py-4 md:text-lg md:px-10 transition duration-300 ease-in-out transform hover:scale-105">
+                        Book Tickets
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:text-center">
+                    <h3 class="text-base text-accent-gold font-semibold tracking-wide uppercase">Our Philosophy</h3>
+                    <h2 class="mt-2 text-3xl font-extrabold text-primary-dark sm:text-4xl">
+                        A Decade of Defining Moments
+                    </h2>
+                    <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                        Priya's Event was founded on the belief that a well-executed event is more than a gathering & it's a catalyst for change and growth.
+                    </p>
+                </div>
+
+                <div class="mt-10">
+                    <dl class="space-y-10 md:space-y-0 md:grid md:grid-cols-3 md:gap-x-8 md:gap-y-10">
+                        <div class="relative">
+                            <dt>
+                                <div class="absolute flex items-center justify-center h-12 w-12 rounded-md bg-highlight-red text-white">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-1.025-8.745-2.745M10 17v2m4-2v2m.5-17.79l3.058 1.488L20.5 5.5v2l-3.058-1.488L15.5 3.71v2l-3.058 1.488L9.5 5.5v-2l3.058 1.488L15.5 1.21z"></path></svg>
+                                </div>
+                                <p class="ml-16 text-lg leading-6 font-medium text-primary-dark">Innovative Design</p>
+                            </dt>
+                            <dd class="mt-2 ml-16 text-base text-gray-500">We incorporate the latest technology and creative design trends to make your event stand out.</dd>
+                        </div>
+
+                        <div class="relative">
+                            <dt>
+                                <div class="absolute flex items-center justify-center h-12 w-12 rounded-md bg-highlight-red text-white">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                </div>
+                                <p class="ml-16 text-lg leading-6 font-medium text-primary-dark">Flawless Execution</p>
+                            </dt>
+                            <dd class="mt-2 ml-16 text-base text-gray-500">From logistics to on-site management, our team ensures every element is delivered flawlessly.</dd>
+                        </div>
+
+                        <div class="relative">
+                            <dt>
+                                <div class="absolute flex items-center justify-center h-12 w-12 rounded-md bg-highlight-red text-white">
+                                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h-1.5a4 4 0 01-4-4V7m-4 10v2a4 4 0 004 4h1.5M7 13h10a4 4 0 004-4V7a4 4 0 00-4-4H7a4 4 0 00-4 4v2a4 4 0 004 4z"></path></svg>
+                                </div>
+                                <p class="ml-16 text-lg leading-6 font-medium text-primary-dark">Sustainable Impact</p>
+                            </dt>
+                            <dd class="mt-2 ml-16 text-base text-gray-500">We prioritize eco-friendly practices and leave a positive, lasting impact on the communities we engage with.</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section id="events" class="py-16 sm:py-24 bg-bg-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:text-center">
+                    <h3 class="text-base text-accent-gold font-semibold tracking-wide uppercase">What's Next</h3>
+                    <h2 class="mt-2 text-3xl font-extrabold text-primary-dark sm:text-4xl">
+                        Our Upcoming Events
+                    </h2>
+                </div>
+
+                <div class="mt-12 grid gap-8 lg:grid-cols-3">
+                    <div class="card-shadow flex flex-col rounded-xl overflow-hidden bg-white hover:shadow-2xl transition duration-300">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://placehold.co/600x400/111827/FFFFFF?text=Future+Tech+Submit')" aria-label="Future Tech Submit event image"></div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <span class="text-sm font-semibold text-accent-gold">October 28, 2025</span>
+                            <h3 class="mt-2 text-xl font-bold text-primary-dark">Future Tech Submit 2025</h3>
+                            <p class="mt-3 text-gray-600 text-sm">A global gathering of innovators and industry leaders discussing AI, sustainability, and cloud technologies.</p>
+                            <div class="mt-4 flex items-center text-sm text-gray-500">
+                                <svg class="h-4 w-4 mr-2 text-highlight-red" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                <span>London, UK | Hybrid</span>
+                            </div>
+                            <a href="#contact" class="mt-6 w-full text-center inline-block px-4 py-2 border border-transparent rounded-lg text-sm font-medium text-white bg-highlight-red hover:bg-red-600 transition duration-300">
+                                Reserve Your Spot
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card-shadow flex flex-col rounded-xl overflow-hidden bg-white hover:shadow-2xl transition duration-300">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://placehold.co/600x400/FFD700/111827?text=Digital+Design+Workshop')" aria-label="Digital Design Workshop event image"></div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <span class="text-sm font-semibold text-accent-gold">November 15, 2025</span>
+                            <h3 class="mt-2 text-xl font-bold text-primary-dark">Digital Design Workshop</h3>
+                            <p class="mt-3 text-gray-600 text-sm">An intensive, hands-on session covering advanced UI/UX principles and interactive prototyping.</p>
+                            <div class="mt-4 flex items-center text-sm text-gray-500">
+                                <svg class="h-4 w-4 mr-2 text-highlight-red" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                <span>Online via Zoom</span>
+                            </div>
+                            <a href="#contact" class="mt-6 w-full text-center inline-block px-4 py-2 border border-transparent rounded-lg text-sm font-medium text-white bg-highlight-red hover:bg-red-600 transition duration-300">
+                                Reserve Your Spot
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card-shadow flex flex-col rounded-xl overflow-hidden bg-white hover:shadow-2xl transition duration-300">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://placehold.co/600x400/FF4500/FFFFFF?text=Executive+Leadership+Forum')" aria-label="Executive Leadership Forum event image"></div>
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <span class="text-sm font-semibold text-accent-gold">December 5, 2025</span>
+                            <h3 class="mt-2 text-xl font-bold text-primary-dark">Executive Leadership Forum</h3>
+                            <p class="mt-3 text-gray-600 text-sm">Exclusive gathering for C-suite executives focused on sustainable growth and future-proofing organizations.</p>
+                            <div class="mt-4 flex items-center text-sm text-gray-500">
+                                <svg class="h-4 w-4 mr-2 text-highlight-red" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                <span>New York, USA</span>
+                            </div>
+                            <a href="#contact" class="mt-6 w-full text-center inline-block px-4 py-2 border border-transparent rounded-lg text-sm font-medium text-white bg-highlight-red hover:bg-red-600 transition duration-300">
+                                Reserve Your Spot
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="past-events" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="lg:text-center">
+                    <h3 class="text-base text-accent-gold font-semibold tracking-wide uppercase">Our Legacy</h3>
+                    <h2 class="mt-2 text-3xl font-extrabold text-primary-dark sm:text-4xl">
+                        A Look at Past Event Successes
+                    </h2>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://placehold.co/600x400/111827/FFFFFF?text=Innovate+2024+Conference')" aria-label="Innovate 2024 Conference image"></div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary-dark">Innovate 2024 Conference</h3>
+                            <span class="text-sm font-semibold text-accent-gold">March 2024 | San Francisco</span>
+                            <p class="mt-3 text-gray-600 text-sm">A record-breaking 5,000 attendees for a week of groundbreaking keynotes and 200+ startup demos. Achieved 95% speaker satisfaction.</p>
+                            <a href="#" class="mt-4 text-sm text-highlight-red hover:text-red-600 font-medium inline-block">View Full Recap &rarr;</a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://placehold.co/600x400/FFD700/111827?text=Global+Sustainability+Expo')" aria-label="Global Sustainability Expo image"></div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary-dark">Sustainability Expo</h3>
+                            <span class="text-sm font-semibold text-accent-gold">August 2023 | Virtual</span>
+                            <p class="mt-3 text-gray-600 text-sm">The world's largest virtual summit on renewable energy. 10,000+ virtual registrations and a 90% viewer retention rate.</p>
+                            <a href="#" class="mt-4 text-sm text-highlight-red hover:text-red-600 font-medium inline-block">View Full Recap &rarr;</a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                        <div class="h-48 bg-cover bg-center" style="background-image: url('https://placehold.co/600x400/FF4500/FFFFFF?text=Creative+Summit+Launch')" aria-label="Creative Summit Launch image"></div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-primary-dark">Creative Submit Launch</h3>
+                            <span class="text-sm font-semibold text-accent-gold">May 2022 | Tokyo</span>
+                            <p class="mt-3 text-gray-600 text-sm">A high-profile launch event for a new creative platform. Generated 500+ press mentions and strong social media buzz.</p>
+                            <a href="#" class="mt-4 text-sm text-highlight-red hover:text-red-600 font-medium inline-block">View Full Recap &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="animated-gradient-bg py-16 sm:py-24 text-white">
+            <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-primary-dark p-8 sm:p-10 rounded-xl shadow-2xl">
+                    <h2 class="text-3xl font-extrabold text-accent-gold text-center">
+                        Book Your Tickets Now
+                    </h2>
+                    <p class="mt-2 text-gray-300 text-center mb-8">
+                        Secure your spot for any of our upcoming events listed above.
+                    </p>
+
+                    <form id="bookingForm" class="space-y-6">
+                        <div>
+                            <label for="fullName" class="block text-sm font-medium text-gray-200">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" required placeholder="John Doe" class="mt-1 block w-full border-gray-600 rounded-lg shadow-sm p-3 bg-gray-800 text-white placeholder-gray-500 input-focus transition duration-150">
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-200">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="name@company.com" class="mt-1 block w-full border-gray-600 rounded-lg shadow-sm p-3 bg-gray-800 text-white placeholder-gray-500 input-focus transition duration-150">
+                        </div>
+
+                        <div>
+                            <label for="eventSelect" class="block text-sm font-medium text-gray-200">Select Event</label>
+                            <select id="eventSelect" name="eventSelect" required class="mt-1 block w-full border-gray-600 rounded-lg shadow-sm p-3 bg-gray-800 text-white input-focus transition duration-150">
+                                <option value="" disabled selected class="text-gray-500">Choose an upcoming event</option>
+                                <option value="Future Tech Summit 2025 (London)" class="bg-gray-800 text-white">Future Tech Summit 2025 (London)</option>
+                                <option value="Digital Design Workshop (Online)" class="bg-gray-800 text-white">Digital Design Workshop (Online)</option>
+                                <option value="Executive Leadership Forum (New York)" class="bg-gray-800 text-white">Executive Leadership Forum (New York)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="quantity" class="block text-sm font-medium text-gray-200">Ticket Quantity</label>
+                            <input type="number" id="quantity" name="quantity" required min="1" value="1" class="mt-1 block w-full border-gray-600 rounded-lg shadow-sm p-3 bg-gray-800 text-white placeholder-gray-500 input-focus transition duration-150">
+                        </div>
+
+                        <button type="submit" id="submitBtn" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-lg text-lg font-bold text-white bg-highlight-red hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-highlight-red transition duration-300 transform hover:scale-[1.01]">
+                            Complete Booking
+                        </button>
+                    </form>
+
+                    <div id="statusMsg" class="mt-6 text-center text-sm font-medium h-6">
+                        </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-primary-dark text-white">
+        <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <p class="text-sm text-gray-400">
+                &copy; 2025 Priya's Event Management. All rights reserved.
+            </p>
+            <div class="mt-4 md:mt-0 flex space-x-6">
+                <a href="#about" class="text-gray-400 hover:text-accent-gold transition duration-150">Terms</a>
+                <a href="#about" class="text-gray-400 hover:text-accent-gold transition duration-150">Privacy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Mobile Menu Toggle ---
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = mobileMenu.querySelectorAll('a');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        menuButton.addEventListener('click', toggleMenu);
+
+        // Close menu when a link is clicked
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMenu();
+                }
+            });
+        });
+        
+        // --- Form Submission Handling (SERVER-SIDE INTEGRATION) ---
+        document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const form = e.target;
+            const statusMsg = document.getElementById('statusMsg');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            // Collect and format form data for the Spring Boot entity (Booking.java)
+            const bookingData = {
+                fullName: form.fullName.value,
+                email: form.email.value,
+                event: form.eventSelect.value, 
+                quantity: Number(form.quantity.value) 
+            };
+            
+            // Disable button and show loading state
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Processing Booking...';
+            statusMsg.textContent = 'Sending data to server...';
+            statusMsg.style.color = '#FFD700'; // Gold for loading
+            
+            try {
+                const response = await fetch('http://localhost:9090/api/bookings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(bookingData)
+                });
+                
+                if (response.ok) {
+                    statusMsg.textContent = 'Booking Confirmed! Check your email.';
+                    statusMsg.style.color = '#10B981'; // Green for success
+                    form.reset(); 
+                } else {
+                    let errorText = await response.text();
+                    statusMsg.textContent = 'Booking Failed: ' + errorText.substring(0, 100) + '...';
+                    statusMsg.style.color = '#EF4444'; // Red for error
+                }
+            } catch (error) {
+                console.error('Fetch Error:', error);
+                statusMsg.textContent = 'Network Error: Could not reach the server (Is Spring Boot running?).';
+                statusMsg.style.color = '#EF4444'; // Red for error
+            } finally {
+                setTimeout(() => {
+                    submitBtn.textContent = 'Complete Booking';
+                    submitBtn.disabled = false;
+                }, 3000);
+                
+                setTimeout(() => {
+                    statusMsg.textContent = '';
+                }, 8000);
+            }
+        });
+    </script>
+</body>
+</html>
